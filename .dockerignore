@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+.next
+**/.next
+dist
+**/dist
+coverage
+.turbo
+.env
+.env.local
+.git
+*.log
+
