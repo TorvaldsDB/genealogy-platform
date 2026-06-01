@@ -4,7 +4,7 @@
 
 import type { Person } from "@kinweave/types";
 import { cn } from "@kinweave/ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { initials } from "@/lib/format";
 
 interface PersonAvatarProps {
@@ -15,6 +15,10 @@ interface PersonAvatarProps {
 export function PersonAvatar({ person, className }: PersonAvatarProps) {
   const [failed, setFailed] = useState(false);
   const showImage = Boolean(person.avatarUrl && !failed);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [person.avatarUrl]);
 
   return (
     <div

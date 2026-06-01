@@ -22,7 +22,7 @@ async function main() {
       lastName: "Rivera",
       gender: "female" as const,
       birthDate: new Date("1958-04-13"),
-      avatarUrl: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=256&q=80"
+      avatarUrl: "/avatars/elena.svg"
     },
     {
       id: "p-marcus",
@@ -30,7 +30,7 @@ async function main() {
       lastName: "Rivera",
       gender: "male" as const,
       birthDate: new Date("1955-09-27"),
-      avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&q=80"
+      avatarUrl: "/avatars/marcus.svg"
     },
     {
       id: "p-sofia",
@@ -38,7 +38,7 @@ async function main() {
       lastName: "Rivera",
       gender: "female" as const,
       birthDate: new Date("1985-01-09"),
-      avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=256&q=80"
+      avatarUrl: "/avatars/sofia.svg"
     },
     {
       id: "p-daniel",
@@ -46,7 +46,7 @@ async function main() {
       lastName: "Rivera",
       gender: "male" as const,
       birthDate: new Date("1988-07-21"),
-      avatarUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=256&q=80"
+      avatarUrl: "/avatars/daniel.svg"
     },
     {
       id: "p-amelia",
@@ -54,7 +54,7 @@ async function main() {
       lastName: "Chen",
       gender: "female" as const,
       birthDate: new Date("1987-11-04"),
-      avatarUrl: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=256&q=80"
+      avatarUrl: "/avatars/amelia.svg"
     },
     {
       id: "p-mia",
@@ -62,7 +62,7 @@ async function main() {
       lastName: "Rivera",
       gender: "female" as const,
       birthDate: new Date("2017-06-15"),
-      avatarUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=256&q=80"
+      avatarUrl: "/avatars/mia.svg"
     }
   ];
 
@@ -108,4 +108,3 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
-
