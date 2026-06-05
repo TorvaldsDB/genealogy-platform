@@ -7,6 +7,12 @@ export class GraphNodeData {
   id: string;
 
   @Field()
+  firstName: string;
+
+  @Field(() => String, { nullable: true })
+  lastName?: string | null;
+
+  @Field()
   label: string;
 
   @Field(() => String, { nullable: true })

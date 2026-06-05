@@ -119,7 +119,7 @@ export default function LoginPage() {
         <div className="grid grid-cols-3 gap-3 text-sm text-white/70">
           <div className="rounded-lg border border-white/10 bg-white/5 p-4">People</div>
           <div className="rounded-lg border border-white/10 bg-white/5 p-4">Relationships</div>
-          <div className="rounded-lg border border-white/10 bg-white/5 p-4">Graph view</div>
+          <div className="rounded-lg border border-white/10 bg-white/5 p-4">Tree view</div>
         </div>
       </section>
       <section className="flex items-center justify-center p-6">

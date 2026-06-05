@@ -120,6 +120,8 @@ export class PersonsService {
       nodes: persons.map((person) => ({
         data: {
           id: person.id,
+          firstName: person.firstName,
+          lastName: person.lastName,
           label: [person.firstName, person.lastName].filter(Boolean).join(" "),
           avatarUrl: person.avatarUrl,
           gender: person.gender,

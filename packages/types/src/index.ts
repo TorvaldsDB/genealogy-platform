@@ -36,6 +36,8 @@ export interface PersonProfile extends Person {
 
 export interface GraphNodeData {
   id: string;
+  firstName: string;
+  lastName?: string | null;
   label: string;
   avatarUrl?: string | null;
   gender?: Gender | null;

@@ -17,11 +17,11 @@ interface GraphResponse {
 export default function GraphPage() {
   const params = useParams<{ id: string }>();
   const personId = params.id;
-  const { authenticated } = useRequireAuth();
+  const { authenticated, hydrated } = useRequireAuth();
   const [{ data, fetching, error }] = useQuery<GraphResponse>({
     query: GRAPH_QUERY,
     variables: { personId },
-    pause: !authenticated || !personId
+    pause: !hydrated || !authenticated || !personId
   });
 
   return (

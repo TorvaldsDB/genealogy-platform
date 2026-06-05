@@ -4,7 +4,7 @@
 
 import type { Person } from "@kinweave/types";
 import { cn } from "@kinweave/ui";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { initials } from "@/lib/format";
 
 interface PersonAvatarProps {
@@ -13,12 +13,8 @@ interface PersonAvatarProps {
 }
 
 export function PersonAvatar({ person, className }: PersonAvatarProps) {
-  const [failed, setFailed] = useState(false);
-  const showImage = Boolean(person.avatarUrl && !failed);
-
-  useEffect(() => {
-    setFailed(false);
-  }, [person.avatarUrl]);
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState<string | null>(null);
+  const showImage = Boolean(person.avatarUrl && person.avatarUrl !== failedAvatarUrl);
 
   return (
     <div
@@ -33,7 +29,7 @@ export function PersonAvatar({ person, className }: PersonAvatarProps) {
           alt=""
           className="h-full w-full object-cover"
           referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
+          onError={() => setFailedAvatarUrl(person.avatarUrl ?? null)}
         />
       ) : (
         <span>{initials(person)}</span>

@@ -70,6 +70,8 @@ export const GRAPH_QUERY = `
       nodes {
         data {
           id
+          firstName
+          lastName
           label
           avatarUrl
           gender

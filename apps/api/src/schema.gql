@@ -1,0 +1,148 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+input CreatePersonInput {
+  avatarUrl: String
+  birthDate: String
+  firstName: String!
+  gender: Gender
+  lastName: String
+}
+
+input CreateRelationshipInput {
+  relationType: RelationType!
+  sourceId: ID!
+  targetId: ID!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+enum Gender {
+  female
+  male
+  other
+  unknown
+}
+
+type GraphEdge {
+  data: GraphEdgeData!
+}
+
+type GraphEdgeData {
+  id: String!
+  label: String!
+  source: String!
+  target: String!
+  type: RelationType!
+}
+
+type GraphNode {
+  data: GraphNodeData!
+}
+
+type GraphNodeData {
+  avatarUrl: String
+  birthDate: DateTime
+  firstName: String!
+  focus: Boolean!
+  gender: Gender
+  id: String!
+  label: String!
+  lastName: String
+}
+
+type GraphPayload {
+  edges: [GraphEdge!]!
+  nodes: [GraphNode!]!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  createPerson(input: CreatePersonInput!): Person!
+  createRelationship(input: CreateRelationshipInput!): Relationship!
+  login(input: LoginInput!): AuthPayload!
+  register(input: RegisterInput!): AuthPayload!
+  updatePerson(input: UpdatePersonInput!): Person!
+}
+
+type Person {
+  avatarUrl: String
+  birthDate: DateTime
+  createdAt: DateTime!
+  firstName: String!
+  gender: Gender!
+  id: ID!
+  lastName: String
+  updatedAt: DateTime!
+}
+
+type PersonProfile {
+  avatarUrl: String
+  birthDate: DateTime
+  connectedPeople: [Person!]!
+  createdAt: DateTime!
+  firstName: String!
+  gender: Gender!
+  id: ID!
+  lastName: String
+  relationships: [Relationship!]!
+  updatedAt: DateTime!
+}
+
+type Query {
+  graph(personId: ID!): GraphPayload!
+  person(id: ID!): PersonProfile!
+  persons: [Person!]!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+}
+
+enum RelationType {
+  child
+  parent
+  sibling
+  spouse
+}
+
+type Relationship {
+  createdAt: DateTime!
+  id: ID!
+  relationType: RelationType!
+  source: Person!
+  sourceId: String!
+  target: Person!
+  targetId: String!
+  updatedAt: DateTime!
+}
+
+input UpdatePersonInput {
+  avatarUrl: String
+  birthDate: String
+  firstName: String
+  gender: Gender
+  id: ID!
+  lastName: String
+}
+
+type User {
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+  updatedAt: DateTime!
+}

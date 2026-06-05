@@ -192,10 +192,16 @@ export default function PersonDetailPage() {
                       <PersonForm person={person} loading={updating} onSubmit={handleUpdate} />
                     </DialogContent>
                   </Dialog>
-                  <Button asChild>
+                  <Button variant="outline" asChild>
                     <Link href={`/graph/${person.id}`}>
                       <Network className="h-4 w-4" />
                       Open graph
+                    </Link>
+                  </Button>
+                  <Button asChild>
+                    <Link href={`/tree/${person.id}`}>
+                      <GitBranch className="h-4 w-4" />
+                      Open tree
                     </Link>
                   </Button>
                 </div>

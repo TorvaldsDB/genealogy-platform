@@ -5,19 +5,37 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { GitBranch, LayoutDashboard, LogOut, Moon, Network, Search, Sun, UserRoundPlus } from "lucide-react";
 import { Button, cn, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Separator } from "@kinweave/ui";
+import { useSyncExternalStore } from "react";
 import { useAuthStore } from "@/stores/auth-store";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/graph/p-elena", label: "Demo graph", icon: Network }
+  { href: "/graph/p-elena", label: "Demo graph", icon: Network },
+  { href: "/tree/p-elena", label: "Demo tree", icon: GitBranch }
 ];
+
+function subscribeToMounted() {
+  return () => {};
+}
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { theme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    subscribeToMounted,
+    () => true,
+    () => false
+  );
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
+  const themeIcon = !mounted ? (
+    <span className="h-4 w-4" aria-hidden />
+  ) : theme === "dark" ? (
+    <Moon className="h-4 w-4" />
+  ) : (
+    <Sun className="h-4 w-4" />
+  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -84,7 +102,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label="Open user menu">
-                  {theme === "dark" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+                  {themeIcon}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">

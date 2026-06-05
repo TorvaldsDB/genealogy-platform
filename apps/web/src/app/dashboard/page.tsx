@@ -58,7 +58,7 @@ export default function DashboardPage() {
     () => [
       { label: "People", value: persons.length, icon: UsersRound },
       { label: "Collaborators", value: "Shared", icon: Activity },
-      { label: "Graph mode", value: "Cose", icon: GitBranch }
+      { label: "View modes", value: "Graph + Tree", icon: GitBranch }
     ],
     [persons.length]
   );
@@ -85,10 +85,10 @@ export default function DashboardPage() {
         <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="rounded-lg border bg-card p-6">
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div>
-              <Badge variant="calm">Collaborative graph workspace</Badge>
+              <Badge variant="calm">Collaborative family workspace</Badge>
               <h1 className="mt-4 text-3xl font-semibold tracking-normal">KinWeave dashboard</h1>
               <p className="mt-2 max-w-2xl text-muted-foreground">
-                Manage people, connect relationships, and jump into the graph view when you want the structure to make itself visible.
+                Manage people, connect relationships, and jump into the graph or family tree when you want the structure to make itself visible.
               </p>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -102,23 +102,37 @@ export default function DashboardPage() {
                 <DialogContent>
                   <DialogHeader>
                     <DialogTitle>Create person</DialogTitle>
-                    <DialogDescription>Add a person node to the shared relationship graph.</DialogDescription>
+                    <DialogDescription>Add a person to the shared relationship tree.</DialogDescription>
                   </DialogHeader>
                   <PersonForm submitLabel="Create person" loading={creating} onSubmit={handleCreate} />
                 </DialogContent>
               </Dialog>
               {focusPerson ? (
-                <Button variant="outline" asChild>
-                  <Link href={`/graph/${focusPerson.id}`}>
+                <>
+                  <Button variant="outline" asChild>
+                    <Link href={`/graph/${focusPerson.id}`}>
+                      <Network className="h-4 w-4" />
+                      Open graph
+                    </Link>
+                  </Button>
+                  <Button variant="outline" asChild>
+                    <Link href={`/tree/${focusPerson.id}`}>
+                      <GitBranch className="h-4 w-4" />
+                      Open tree
+                    </Link>
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button variant="outline" disabled>
                     <Network className="h-4 w-4" />
                     Open graph
-                  </Link>
-                </Button>
-              ) : (
-                <Button variant="outline" disabled>
-                  <Network className="h-4 w-4" />
-                  Open graph
-                </Button>
+                  </Button>
+                  <Button variant="outline" disabled>
+                    <GitBranch className="h-4 w-4" />
+                    Open tree
+                  </Button>
+                </>
               )}
             </div>
           </div>
@@ -172,7 +186,7 @@ export default function DashboardPage() {
               ) : (
                 <div className="rounded-md border border-dashed p-8 text-center">
                   <p className="font-medium">No people yet</p>
-                  <p className="mt-2 text-sm text-muted-foreground">Create the first person to start weaving the graph.</p>
+                  <p className="mt-2 text-sm text-muted-foreground">Create the first person to start weaving the family tree.</p>
                 </div>
               )}
             </CardContent>
@@ -181,7 +195,7 @@ export default function DashboardPage() {
           <Card className="overflow-hidden">
             <CardHeader>
               <CardTitle>Quick graph access</CardTitle>
-              <CardDescription>The graph page is the primary workspace for exploration.</CardDescription>
+              <CardDescription>The graph page remains available for relationship exploration.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="graph-grid rounded-lg bg-[#171412] p-5 text-white">
